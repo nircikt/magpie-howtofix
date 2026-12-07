@@ -1,0 +1,1706 @@
+{
+  "auto_groups": [
+    "vip",
+    "free",
+    "default"
+  ],
+  "data": [
+    {
+      "model_name": "kiro/claude-sonnet-5",
+      "vendor_id": 16,
+      "quota_type": 0,
+      "model_ratio": 0.21045,
+      "model_price": 0,
+      "owner_by": "",
+      "completion_ratio": 5,
+      "enable_groups": [
+        "pro"
+      ],
+      "supported_endpoint_types": [
+        "openai"
+      ],
+      "pricing_version": "5a90f2b86c08bd983a9a2e6d66c255f4eaef9c4bc934386d2b6ae84ef0ff1f1f"
+    },
+    {
+      "model_name": "kiro/kimi-k3",
+      "vendor_id": -1011,
+      "quota_type": 0,
+      "model_ratio": 0.602025,
+      "model_price": 0,
+      "owner_by": "",
+      "completion_ratio": 5,
+      "enable_groups": [
+        "pro"
+      ],
+      "supported_endpoint_types": [
+        "openai"
+      ]
+    },
+    {
+      "model_name": "cmc/gpt-5.6-luna",
+      "vendor_id": 15,
+      "quota_type": 0,
+      "model_ratio": 0.0575,
+      "model_price": 0,
+      "owner_by": "",
+      "completion_ratio": 6,
+      "enable_groups": [
+        "pro"
+      ],
+      "supported_endpoint_types": [
+        "openai"
+      ]
+    },
+    {
+      "model_name": "cmc/meta/muse-ember",
+      "quota_type": 0,
+      "model_ratio": 0.0274275,
+      "model_price": 0,
+      "owner_by": "",
+      "completion_ratio": 5,
+      "enable_groups": [
+        "pro"
+      ],
+      "supported_endpoint_types": [
+        "openai"
+      ]
+    },
+    {
+      "model_name": "cc/claude-opus-5-5",
+      "vendor_id": 16,
+      "quota_type": 0,
+      "model_ratio": 0.5934,
+      "model_price": 0,
+      "owner_by": "",
+      "completion_ratio": 5,
+      "enable_groups": [
+        "pro"
+      ],
+      "supported_endpoint_types": [
+        "openai"
+      ]
+    },
+    {
+      "model_name": "cc/claude-opus-4-5",
+      "vendor_id": 16,
+      "quota_type": 0,
+      "model_ratio": 1.216125,
+      "model_price": 0,
+      "owner_by": "",
+      "completion_ratio": 5,
+      "enable_groups": [
+        "pro"
+      ],
+      "supported_endpoint_types": [
+        "openai"
+      ]
+    },
+    {
+      "model_name": "cc/claude-opus-4-8",
+      "vendor_id": 16,
+      "quota_type": 0,
+      "model_ratio": 1.216125,
+      "model_price": 0,
+      "owner_by": "",
+      "completion_ratio": 5,
+      "enable_groups": [
+        "pro"
+      ],
+      "supported_endpoint_types": [
+        "openai"
+      ]
+    },
+    {
+      "model_name": "kiro/deepseek-3.2",
+      "vendor_id": 17,
+      "quota_type": 0,
+      "model_ratio": 0.05635,
+      "model_price": 0,
+      "owner_by": "",
+      "completion_ratio": 1.5,
+      "enable_groups": [
+        "pro"
+      ],
+      "supported_endpoint_types": [
+        "openai"
+      ]
+    },
+    {
+      "model_name": "cmc/xai/grok-4.5",
+      "vendor_id": 9,
+      "quota_type": 0,
+      "model_ratio": 0.575,
+      "model_price": 0,
+      "owner_by": "",
+      "completion_ratio": 3,
+      "enable_groups": [
+        "pro"
+      ],
+      "supported_endpoint_types": [
+        "openai"
+      ]
+    },
+    {
+      "model_name": "cx/gpt-6-astra",
+      "vendor_id": 15,
+      "quota_type": 0,
+      "model_ratio": 0.851,
+      "model_price": 0,
+      "owner_by": "",
+      "completion_ratio": 5,
+      "enable_groups": [
+        "pro"
+      ],
+      "supported_endpoint_types": [
+        "openai"
+      ]
+    },
+    {
+      "model_name": "cx/gpt-6.2-sol",
+      "vendor_id": 15,
+      "quota_type": 0,
+      "model_ratio": 0.1127,
+      "model_price": 0,
+      "owner_by": "",
+      "completion_ratio": 5,
+      "enable_groups": [
+        "pro"
+      ],
+      "supported_endpoint_types": [
+        "openai"
+      ]
+    },
+    {
+      "model_name": "cmc/MiniMaxAI/MiniMax-M3",
+      "vendor_id": 19,
+      "quota_type": 0,
+      "model_ratio": 0.05175,
+      "model_price": 0,
+      "owner_by": "",
+      "completion_ratio": 4,
+      "enable_groups": [
+        "pro"
+      ],
+      "supported_endpoint_types": [
+        "openai"
+      ]
+    },
+    {
+      "model_name": "cmc/xiaomi/mimo-v2.6-pro",
+      "quota_type": 0,
+      "model_ratio": 0.1250625,
+      "model_price": 0,
+      "owner_by": "",
+      "completion_ratio": 2,
+      "enable_groups": [
+        "pro"
+      ],
+      "supported_endpoint_types": [
+        "openai"
+      ]
+    },
+    {
+      "model_name": "cmc/Qwen/Qwen3.7-Plus",
+      "vendor_id": -1022,
+      "quota_type": 0,
+      "model_ratio": 0.27462,
+      "model_price": 0,
+      "owner_by": "",
+      "completion_ratio": 4,
+      "enable_groups": [
+        "pro"
+      ],
+      "supported_endpoint_types": [
+        "openai"
+      ]
+    },
+    {
+      "model_name": "zai/glm-5.3-flash",
+      "vendor_id": -1018,
+      "quota_type": 0,
+      "model_ratio": 8.625E-05,
+      "model_price": 0,
+      "owner_by": "",
+      "completion_ratio": 3.333333,
+      "enable_groups": [
+        "pro"
+      ],
+      "supported_endpoint_types": [
+        "openai"
+      ]
+    },
+    {
+      "model_name": "kiro/minimax-m2.1",
+      "vendor_id": 19,
+      "quota_type": 0,
+      "model_ratio": 0.0602025,
+      "model_price": 0,
+      "owner_by": "",
+      "completion_ratio": 4,
+      "enable_groups": [
+        "pro"
+      ],
+      "supported_endpoint_types": [
+        "openai"
+      ]
+    },
+    {
+      "model_name": "cc/claude-opus-4-6",
+      "vendor_id": 16,
+      "quota_type": 0,
+      "model_ratio": 1.216125,
+      "model_price": 0,
+      "owner_by": "",
+      "completion_ratio": 5,
+      "enable_groups": [
+        "pro"
+      ],
+      "supported_endpoint_types": [
+        "openai"
+      ]
+    },
+    {
+      "model_name": "zai/glm-4.6v",
+      "vendor_id": -1018,
+      "quota_type": 0,
+      "model_ratio": 0.0001725,
+      "model_price": 0,
+      "owner_by": "",
+      "completion_ratio": 3,
+      "enable_groups": [
+        "pro"
+      ],
+      "supported_endpoint_types": [
+        "openai"
+      ]
+    },
+    {
+      "model_name": "cc/claude-fable-5-2",
+      "vendor_id": 16,
+      "quota_type": 0,
+      "model_ratio": 1.9412,
+      "model_price": 0,
+      "owner_by": "",
+      "completion_ratio": 5,
+      "enable_groups": [
+        "pro"
+      ],
+      "supported_endpoint_types": [
+        "openai"
+      ]
+    },
+    {
+      "model_name": "kiro/claude-opus-5",
+      "vendor_id": 16,
+      "quota_type": 0,
+      "model_ratio": 0.526125,
+      "model_price": 0,
+      "owner_by": "",
+      "completion_ratio": 5,
+      "enable_groups": [
+        "pro"
+      ],
+      "supported_endpoint_types": [
+        "openai"
+      ]
+    },
+    {
+      "model_name": "cc/claude-haiku-4-5",
+      "vendor_id": 16,
+      "quota_type": 0,
+      "model_ratio": 0.17135,
+      "model_price": 0,
+      "owner_by": "",
+      "completion_ratio": 5,
+      "enable_groups": [
+        "pro"
+      ],
+      "supported_endpoint_types": [
+        "openai"
+      ]
+    },
+    {
+      "model_name": "cc/claude-sonnet-5",
+      "vendor_id": 16,
+      "quota_type": 0,
+      "model_ratio": 0.4485,
+      "model_price": 0,
+      "owner_by": "",
+      "completion_ratio": 5,
+      "enable_groups": [
+        "pro"
+      ],
+      "supported_endpoint_types": [
+        "openai"
+      ]
+    },
+    {
+      "model_name": "grok-4.6-liberated",
+      "vendor_id": 9,
+      "quota_type": 0,
+      "model_ratio": 1,
+      "model_price": 0,
+      "owner_by": "",
+      "completion_ratio": 3,
+      "cache_ratio": 0.25,
+      "enable_groups": [
+        "free",
+        "vip",
+        "default",
+        "cli"
+      ],
+      "supported_endpoint_types": [
+        "openai"
+      ]
+    },
+    {
+      "model_name": "kiro/amazon-ergo",
+      "quota_type": 0,
+      "model_ratio": 0.20125,
+      "model_price": 0,
+      "owner_by": "",
+      "completion_ratio": 3,
+      "enable_groups": [
+        "pro"
+      ],
+      "supported_endpoint_types": [
+        "openai"
+      ]
+    },
+    {
+      "model_name": "cmc/deepseek/deepseek-v4-pro",
+      "vendor_id": 17,
+      "quota_type": 0,
+      "model_ratio": 0.11385,
+      "model_price": 0,
+      "owner_by": "",
+      "completion_ratio": 3,
+      "enable_groups": [
+        "pro"
+      ],
+      "supported_endpoint_types": [
+        "openai"
+      ]
+    },
+    {
+      "model_name": "cmc/meta/muse-spark-1.2-contributor",
+      "vendor_id": -1021,
+      "quota_type": 0,
+      "model_ratio": 0.0274275,
+      "model_price": 0,
+      "owner_by": "",
+      "completion_ratio": 2,
+      "enable_groups": [
+        "pro"
+      ],
+      "supported_endpoint_types": [
+        "openai"
+      ]
+    },
+    {
+      "model_name": "cmc/xai/grok-4.6",
+      "vendor_id": 9,
+      "quota_type": 0,
+      "model_ratio": 0.54855,
+      "model_price": 0,
+      "owner_by": "",
+      "completion_ratio": 3,
+      "enable_groups": [
+        "pro"
+      ],
+      "supported_endpoint_types": [
+        "openai"
+      ]
+    },
+    {
+      "model_name": "cmc/xai/grok-4.7",
+      "vendor_id": 9,
+      "quota_type": 0,
+      "model_ratio": 0.54855,
+      "model_price": 0,
+      "owner_by": "",
+      "completion_ratio": 3,
+      "enable_groups": [
+        "pro"
+      ],
+      "supported_endpoint_types": [
+        "openai"
+      ]
+    },
+    {
+      "model_name": "zai/glm-5.3",
+      "vendor_id": -1018,
+      "quota_type": 0,
+      "model_ratio": 0.000805,
+      "model_price": 0,
+      "owner_by": "",
+      "completion_ratio": 3.142857,
+      "enable_groups": [
+        "pro"
+      ],
+      "supported_endpoint_types": [
+        "openai"
+      ]
+    },
+    {
+      "model_name": "kiro/minimax-m2.5",
+      "vendor_id": 19,
+      "quota_type": 0,
+      "model_ratio": 0.0602025,
+      "model_price": 0,
+      "owner_by": "",
+      "completion_ratio": 4,
+      "enable_groups": [
+        "pro"
+      ],
+      "supported_endpoint_types": [
+        "openai"
+      ]
+    },
+    {
+      "model_name": "grok-4.6",
+      "description": "Grok 4.6, released by xAI on August 13, 2026, builds on Grok 4.5 with a strong focus on long-running multi-step agentic tasks and interactive visual project creation, matching GPT-5.6 Sol on the composite intelligence index and excelling at rapidly turning a broad product idea into a structured, interactive, working first version of an application.",
+      "icon": "XAI",
+      "tags": "Reasoning,Tools,Files,Vision,500K",
+      "vendor_id": 9,
+      "quota_type": 0,
+      "model_ratio": 0.092,
+      "model_price": 0,
+      "owner_by": "",
+      "completion_ratio": 3,
+      "cache_ratio": 0.25,
+      "enable_groups": [
+        "free",
+        "vip",
+        "default",
+        "cli"
+      ],
+      "supported_endpoint_types": [
+        "openai"
+      ]
+    },
+    {
+      "model_name": "cmc/meta/muse-spark-1.2",
+      "vendor_id": -1021,
+      "quota_type": 0,
+      "model_ratio": 0.34284375,
+      "model_price": 0,
+      "owner_by": "",
+      "completion_ratio": 3.4,
+      "enable_groups": [
+        "pro"
+      ],
+      "supported_endpoint_types": [
+        "openai"
+      ]
+    },
+    {
+      "model_name": "ag/gemini-3.8-flash-high",
+      "vendor_id": 18,
+      "quota_type": 0,
+      "model_ratio": 0.01509375,
+      "model_price": 0,
+      "owner_by": "",
+      "completion_ratio": 5,
+      "enable_groups": [
+        "pro"
+      ],
+      "supported_endpoint_types": [
+        "openai"
+      ]
+    },
+    {
+      "model_name": "kiro/gpt-5.6-terra",
+      "vendor_id": 15,
+      "quota_type": 0,
+      "model_ratio": 0.391,
+      "model_price": 0,
+      "owner_by": "",
+      "completion_ratio": 6,
+      "enable_groups": [
+        "pro"
+      ],
+      "supported_endpoint_types": [
+        "openai"
+      ]
+    },
+    {
+      "model_name": "cmc/deepseek/deepseek-v4.1-flash",
+      "vendor_id": 17,
+      "quota_type": 0,
+      "model_ratio": 0.01026375,
+      "model_price": 0,
+      "owner_by": "",
+      "completion_ratio": 4,
+      "enable_groups": [
+        "pro"
+      ],
+      "supported_endpoint_types": [
+        "openai"
+      ]
+    },
+    {
+      "model_name": "cc/claude-haiku-5-5",
+      "vendor_id": 16,
+      "quota_type": 0,
+      "model_ratio": 0.0243225,
+      "model_price": 0,
+      "owner_by": "",
+      "completion_ratio": 5,
+      "enable_groups": [
+        "pro"
+      ],
+      "supported_endpoint_types": [
+        "openai"
+      ]
+    },
+    {
+      "model_name": "cc/claude-opus-5",
+      "vendor_id": 16,
+      "quota_type": 0,
+      "model_ratio": 1.216125,
+      "model_price": 0,
+      "owner_by": "",
+      "completion_ratio": 5,
+      "enable_groups": [
+        "pro"
+      ],
+      "supported_endpoint_types": [
+        "openai"
+      ]
+    },
+    {
+      "model_name": "cc/claude-sonnet-4-6",
+      "vendor_id": 16,
+      "quota_type": 0,
+      "model_ratio": 0.729675,
+      "model_price": 0,
+      "owner_by": "",
+      "completion_ratio": 5,
+      "enable_groups": [
+        "pro"
+      ],
+      "supported_endpoint_types": [
+        "openai"
+      ]
+    },
+    {
+      "model_name": "glm-5.3-flash",
+      "description": "GLM-5.3-Flash is a native multimodal model from Z.ai. It is suited for efficient coding and long-horizon agent tasks. Its hybrid sparse and linear attention architecture maintains accurate long-context behavior while reducing compute overhead.",
+      "icon": "ZAI",
+      "tags": "Reasoning,Tools,Files,Vision,1M",
+      "vendor_id": 11,
+      "quota_type": 0,
+      "model_ratio": 0.425,
+      "model_price": 0,
+      "owner_by": "",
+      "completion_ratio": 3.333,
+      "cache_ratio": 0.357143,
+      "enable_groups": [
+        "free",
+        "vip",
+        "default",
+        "cli"
+      ],
+      "supported_endpoint_types": [
+        "openai"
+      ]
+    },
+    {
+      "model_name": "cmc/Qwen/Qwen3.7-Max",
+      "vendor_id": -1022,
+      "quota_type": 0,
+      "model_ratio": 0.55062,
+      "model_price": 0,
+      "owner_by": "",
+      "completion_ratio": 4,
+      "enable_groups": [
+        "pro"
+      ],
+      "supported_endpoint_types": [
+        "openai"
+      ]
+    },
+    {
+      "model_name": "cmc/z-ai/glm-5.3-flashx",
+      "vendor_id": -1018,
+      "quota_type": 0,
+      "model_ratio": 0.08488725,
+      "model_price": 0,
+      "owner_by": "",
+      "completion_ratio": 3.378378,
+      "enable_groups": [
+        "pro"
+      ],
+      "supported_endpoint_types": [
+        "openai"
+      ]
+    },
+    {
+      "model_name": "cx/gpt-5.6-luna",
+      "vendor_id": 15,
+      "quota_type": 0,
+      "model_ratio": 0.001035,
+      "model_price": 0,
+      "owner_by": "",
+      "completion_ratio": 6,
+      "enable_groups": [
+        "pro"
+      ],
+      "supported_endpoint_types": [
+        "openai"
+      ]
+    },
+    {
+      "model_name": "kiro/claude-haiku-5.5",
+      "vendor_id": 16,
+      "quota_type": 0,
+      "model_ratio": 0.020125,
+      "model_price": 0,
+      "owner_by": "",
+      "completion_ratio": 5,
+      "enable_groups": [
+        "pro"
+      ],
+      "supported_endpoint_types": [
+        "openai"
+      ]
+    },
+    {
+      "model_name": "ag/gemini-4-hydrogen",
+      "vendor_id": 18,
+      "quota_type": 0,
+      "model_ratio": 0.0301875,
+      "model_price": 0,
+      "owner_by": "",
+      "completion_ratio": 5,
+      "enable_groups": [
+        "pro"
+      ],
+      "supported_endpoint_types": [
+        "openai"
+      ]
+    },
+    {
+      "model_name": "grok-4.7-liberated",
+      "vendor_id": 9,
+      "quota_type": 0,
+      "model_ratio": 1,
+      "model_price": 0,
+      "owner_by": "",
+      "completion_ratio": 3,
+      "cache_ratio": 0.25,
+      "enable_groups": [
+        "free",
+        "vip",
+        "default",
+        "cli"
+      ],
+      "supported_endpoint_types": [
+        "openai"
+      ]
+    },
+    {
+      "model_name": "cmc/tencent/hy4-preview",
+      "quota_type": 0,
+      "model_ratio": 0.239775,
+      "model_price": 0,
+      "owner_by": "",
+      "completion_ratio": 2.998801,
+      "enable_groups": [
+        "pro"
+      ],
+      "supported_endpoint_types": [
+        "openai"
+      ]
+    },
+    {
+      "model_name": "ag/claude-sonnet-5-5",
+      "vendor_id": 16,
+      "quota_type": 0,
+      "model_ratio": 0.4485,
+      "model_price": 0,
+      "owner_by": "",
+      "completion_ratio": 5,
+      "enable_groups": [
+        "pro"
+      ],
+      "supported_endpoint_types": [
+        "openai"
+      ]
+    },
+    {
+      "model_name": "cx/gpt-6.1-sol",
+      "vendor_id": 15,
+      "quota_type": 0,
+      "model_ratio": 0.1127,
+      "model_price": 0,
+      "owner_by": "",
+      "completion_ratio": 5,
+      "enable_groups": [
+        "pro"
+      ],
+      "supported_endpoint_types": [
+        "openai"
+      ]
+    },
+    {
+      "model_name": "cmc/deepseek/deepseek-v4-flash",
+      "vendor_id": 17,
+      "quota_type": 0,
+      "model_ratio": 0.017457,
+      "model_price": 0,
+      "owner_by": "",
+      "completion_ratio": 3,
+      "enable_groups": [
+        "pro"
+      ],
+      "supported_endpoint_types": [
+        "openai"
+      ]
+    },
+    {
+      "model_name": "cmc/inclusionai/ling-3.1-flash-1019",
+      "quota_type": 0,
+      "model_ratio": 0.0129375,
+      "model_price": 0,
+      "owner_by": "",
+      "completion_ratio": 3,
+      "enable_groups": [
+        "pro"
+      ],
+      "supported_endpoint_types": [
+        "openai"
+      ]
+    },
+    {
+      "model_name": "kiro/claude-opus-4.8",
+      "vendor_id": 16,
+      "quota_type": 0,
+      "model_ratio": 0.526125,
+      "model_price": 0,
+      "owner_by": "",
+      "completion_ratio": 5,
+      "enable_groups": [
+        "pro"
+      ],
+      "supported_endpoint_types": [
+        "openai"
+      ]
+    },
+    {
+      "model_name": "grok-4.5",
+      "description": "Grok 4.5 by xAI.",
+      "vendor_id": 9,
+      "quota_type": 0,
+      "model_ratio": 0.092,
+      "model_price": 0,
+      "owner_by": "",
+      "completion_ratio": 3,
+      "cache_ratio": 0.15,
+      "enable_groups": [
+        "vip",
+        "default",
+        "cli",
+        "free"
+      ],
+      "supported_endpoint_types": [
+        "openai"
+      ]
+    },
+    {
+      "model_name": "cmc/Qwen/Qwen3.8-Max",
+      "vendor_id": -1022,
+      "quota_type": 0,
+      "model_ratio": 0.45885,
+      "model_price": 0,
+      "owner_by": "",
+      "completion_ratio": 3,
+      "enable_groups": [
+        "pro"
+      ],
+      "supported_endpoint_types": [
+        "openai"
+      ]
+    },
+    {
+      "model_name": "cmc/zai-org/GLM-5.2",
+      "vendor_id": -1018,
+      "quota_type": 0,
+      "model_ratio": 0.240695,
+      "model_price": 0,
+      "owner_by": "",
+      "completion_ratio": 3.142857,
+      "enable_groups": [
+        "pro"
+      ],
+      "supported_endpoint_types": [
+        "openai"
+      ]
+    },
+    {
+      "model_name": "cx/gpt-5.6-sol",
+      "vendor_id": 15,
+      "quota_type": 0,
+      "model_ratio": 0.4255,
+      "model_price": 0,
+      "owner_by": "",
+      "completion_ratio": 6,
+      "enable_groups": [
+        "pro"
+      ],
+      "supported_endpoint_types": [
+        "openai"
+      ]
+    },
+    {
+      "model_name": "cc/claude-fable-5",
+      "vendor_id": 16,
+      "quota_type": 0,
+      "model_ratio": 0.575,
+      "model_price": 0,
+      "owner_by": "",
+      "completion_ratio": 5,
+      "enable_groups": [
+        "pro"
+      ],
+      "supported_endpoint_types": [
+        "openai"
+      ]
+    },
+    {
+      "model_name": "cc/claude-fable-5-1",
+      "vendor_id": 16,
+      "quota_type": 0,
+      "model_ratio": 2.4265,
+      "model_price": 0,
+      "owner_by": "",
+      "completion_ratio": 5,
+      "enable_groups": [
+        "pro"
+      ],
+      "supported_endpoint_types": [
+        "openai"
+      ]
+    },
+    {
+      "model_name": "cc/claude-opus-4-7",
+      "vendor_id": 16,
+      "quota_type": 0,
+      "model_ratio": 1.216125,
+      "model_price": 0,
+      "owner_by": "",
+      "completion_ratio": 5,
+      "enable_groups": [
+        "pro"
+      ],
+      "supported_endpoint_types": [
+        "openai"
+      ]
+    },
+    {
+      "model_name": "cmc/moonshotai/Kimi-K2.7-Code-Highspeed",
+      "vendor_id": -1011,
+      "quota_type": 0,
+      "model_ratio": 0.4359075,
+      "model_price": 0,
+      "owner_by": "",
+      "completion_ratio": 4.210526,
+      "enable_groups": [
+        "pro"
+      ],
+      "supported_endpoint_types": [
+        "openai"
+      ]
+    },
+    {
+      "model_name": "cmc/zai-org/GLM-5.3",
+      "vendor_id": -1018,
+      "quota_type": 0,
+      "model_ratio": 0.240695,
+      "model_price": 0,
+      "owner_by": "",
+      "completion_ratio": 3.142857,
+      "enable_groups": [
+        "pro"
+      ],
+      "supported_endpoint_types": [
+        "openai"
+      ]
+    },
+    {
+      "model_name": "cx/gpt-6-luna",
+      "vendor_id": 15,
+      "quota_type": 0,
+      "model_ratio": 0.0005175,
+      "model_price": 0,
+      "owner_by": "",
+      "completion_ratio": 5,
+      "enable_groups": [
+        "pro"
+      ],
+      "supported_endpoint_types": [
+        "openai"
+      ]
+    },
+    {
+      "model_name": "cx/gpt-image-2-codex",
+      "vendor_id": 15,
+      "quota_type": 0,
+      "model_ratio": 0.0209875,
+      "model_price": 0,
+      "owner_by": "",
+      "completion_ratio": 2,
+      "enable_groups": [
+        "pro"
+      ],
+      "supported_endpoint_types": [
+        "image-generation",
+        "openai"
+      ]
+    },
+    {
+      "model_name": "cmc/deepseek/deepseek-v4.1-flash-fast",
+      "vendor_id": 17,
+      "quota_type": 0,
+      "model_ratio": 0.0276,
+      "model_price": 0,
+      "owner_by": "",
+      "completion_ratio": 3.625,
+      "enable_groups": [
+        "pro"
+      ],
+      "supported_endpoint_types": [
+        "openai"
+      ]
+    },
+    {
+      "model_name": "cx/gpt-6-sol",
+      "vendor_id": 15,
+      "quota_type": 0,
+      "model_ratio": 0.1702,
+      "model_price": 0,
+      "owner_by": "",
+      "completion_ratio": 5,
+      "enable_groups": [
+        "pro"
+      ],
+      "supported_endpoint_types": [
+        "openai"
+      ]
+    },
+    {
+      "model_name": "cx/gpt-6.2-astra",
+      "vendor_id": 15,
+      "quota_type": 0,
+      "model_ratio": 0.4508,
+      "model_price": 0,
+      "owner_by": "",
+      "completion_ratio": 5,
+      "enable_groups": [
+        "pro"
+      ],
+      "supported_endpoint_types": [
+        "openai"
+      ]
+    },
+    {
+      "model_name": "grok-4.7",
+      "vendor_id": 9,
+      "quota_type": 0,
+      "model_ratio": 0.092,
+      "model_price": 0,
+      "owner_by": "",
+      "completion_ratio": 3,
+      "cache_ratio": 0.25,
+      "enable_groups": [
+        "free",
+        "vip",
+        "default",
+        "cli"
+      ],
+      "supported_endpoint_types": [
+        "openai"
+      ]
+    },
+    {
+      "model_name": "cmc/Qwen/Qwen3.8-Flash",
+      "vendor_id": -1022,
+      "quota_type": 0,
+      "model_ratio": 0.025875,
+      "model_price": 0,
+      "owner_by": "",
+      "completion_ratio": 3.133333,
+      "enable_groups": [
+        "pro"
+      ],
+      "supported_endpoint_types": [
+        "openai"
+      ]
+    },
+    {
+      "model_name": "kiro/claude-sonnet-5.5",
+      "vendor_id": 16,
+      "quota_type": 0,
+      "model_ratio": 0.21045,
+      "model_price": 0,
+      "owner_by": "",
+      "completion_ratio": 5,
+      "enable_groups": [
+        "pro"
+      ],
+      "supported_endpoint_types": [
+        "openai"
+      ]
+    },
+    {
+      "model_name": "cmc/z-ai/glm-5.3-flash",
+      "vendor_id": -1018,
+      "quota_type": 0,
+      "model_ratio": 0.01250625,
+      "model_price": 0,
+      "owner_by": "",
+      "completion_ratio": 3.333333,
+      "enable_groups": [
+        "pro"
+      ],
+      "supported_endpoint_types": [
+        "openai"
+      ]
+    },
+    {
+      "model_name": "kiro/claude-opus-4.7",
+      "vendor_id": 16,
+      "quota_type": 0,
+      "model_ratio": 0.526125,
+      "model_price": 0,
+      "owner_by": "",
+      "completion_ratio": 5,
+      "enable_groups": [
+        "pro"
+      ],
+      "supported_endpoint_types": [
+        "openai"
+      ]
+    },
+    {
+      "model_name": "kiro/claude-sonnet-4.6",
+      "vendor_id": 16,
+      "quota_type": 0,
+      "model_ratio": 0.315675,
+      "model_price": 0,
+      "owner_by": "",
+      "completion_ratio": 5,
+      "enable_groups": [
+        "pro"
+      ],
+      "supported_endpoint_types": [
+        "openai"
+      ]
+    },
+    {
+      "model_name": "cmc/mistral/mistral-large-4",
+      "vendor_id": -1010,
+      "quota_type": 0,
+      "model_ratio": 0.391,
+      "model_price": 0,
+      "owner_by": "",
+      "completion_ratio": 3.073529,
+      "enable_groups": [
+        "pro"
+      ],
+      "supported_endpoint_types": [
+        "openai"
+      ]
+    },
+    {
+      "model_name": "cc/claude-sonnet-5-5",
+      "vendor_id": 16,
+      "quota_type": 0,
+      "model_ratio": 0.2967,
+      "model_price": 0,
+      "owner_by": "",
+      "completion_ratio": 5,
+      "enable_groups": [
+        "pro"
+      ],
+      "supported_endpoint_types": [
+        "openai"
+      ]
+    },
+    {
+      "model_name": "deepseek-v4-flash-0731",
+      "description": "DeepSeek V4 Flash, July build.",
+      "vendor_id": 17,
+      "quota_type": 0,
+      "model_ratio": 0.07,
+      "model_price": 0,
+      "owner_by": "",
+      "completion_ratio": 1,
+      "enable_groups": [
+        "free",
+        "vip",
+        "default",
+        "cli"
+      ],
+      "supported_endpoint_types": [
+        "openai"
+      ]
+    },
+    {
+      "model_name": "cmc/moonshotai/Kimi-K2.7-Code",
+      "vendor_id": -1011,
+      "quota_type": 0,
+      "model_ratio": 0.163875,
+      "model_price": 0,
+      "owner_by": "",
+      "completion_ratio": 4.210526,
+      "enable_groups": [
+        "pro"
+      ],
+      "supported_endpoint_types": [
+        "openai"
+      ]
+    },
+    {
+      "model_name": "cmc/moonshotai/Kimi-K3",
+      "vendor_id": -1011,
+      "quota_type": 0,
+      "model_ratio": 0.774525,
+      "model_price": 0,
+      "owner_by": "",
+      "completion_ratio": 5,
+      "enable_groups": [
+        "pro"
+      ],
+      "supported_endpoint_types": [
+        "openai"
+      ]
+    },
+    {
+      "model_name": "zai/glm-5.4",
+      "vendor_id": -1018,
+      "quota_type": 0,
+      "model_ratio": 0.000805,
+      "model_price": 0,
+      "owner_by": "",
+      "completion_ratio": 3.142857,
+      "enable_groups": [
+        "pro"
+      ],
+      "supported_endpoint_types": [
+        "openai"
+      ]
+    },
+    {
+      "model_name": "cmc/inclusionai/ling-3.1-flash",
+      "quota_type": 0,
+      "model_ratio": 0.0129375,
+      "model_price": 0,
+      "owner_by": "",
+      "completion_ratio": 3,
+      "enable_groups": [
+        "pro"
+      ],
+      "supported_endpoint_types": [
+        "openai"
+      ]
+    },
+    {
+      "model_name": "ag/gemini-4-neon",
+      "vendor_id": 18,
+      "quota_type": 0,
+      "model_ratio": 0.6693,
+      "model_price": 0,
+      "owner_by": "",
+      "completion_ratio": 5,
+      "enable_groups": [
+        "pro"
+      ],
+      "supported_endpoint_types": [
+        "openai"
+      ]
+    },
+    {
+      "model_name": "deepseek-v4.1-flash-1017",
+      "description": "DeepSeek V4.1 Flash, the newer fast DeepSeek. Context window 1,000,000 tokens.",
+      "icon": "DeepSeek.Color",
+      "vendor_id": 17,
+      "quota_type": 0,
+      "model_ratio": 0.0295,
+      "model_price": 0,
+      "owner_by": "",
+      "completion_ratio": 3.491525,
+      "cache_ratio": 0.044068,
+      "enable_groups": [
+        "free",
+        "vip",
+        "default",
+        "cli"
+      ],
+      "supported_endpoint_types": [
+        "openai"
+      ]
+    },
+    {
+      "model_name": "cmc/meituan/LongCat-2.0",
+      "quota_type": 0,
+      "model_ratio": 0.0802125,
+      "model_price": 0,
+      "owner_by": "",
+      "completion_ratio": 4,
+      "enable_groups": [
+        "pro"
+      ],
+      "supported_endpoint_types": [
+        "openai"
+      ]
+    },
+    {
+      "model_name": "grok-4.5-liberated",
+      "vendor_id": 9,
+      "quota_type": 0,
+      "model_ratio": 1,
+      "model_price": 0,
+      "owner_by": "",
+      "completion_ratio": 3,
+      "cache_ratio": 0.15,
+      "enable_groups": [
+        "cli",
+        "free",
+        "vip",
+        "default"
+      ],
+      "supported_endpoint_types": [
+        "openai"
+      ]
+    },
+    {
+      "model_name": "cmc/moonshotai/Kimi-K3.1-Pro",
+      "vendor_id": -1011,
+      "quota_type": 0,
+      "model_ratio": 0.575,
+      "model_price": 0,
+      "owner_by": "",
+      "completion_ratio": 5,
+      "enable_groups": [
+        "pro"
+      ],
+      "supported_endpoint_types": [
+        "openai"
+      ]
+    },
+    {
+      "model_name": "cmc/xiaomi/mimo-v2.6-flash",
+      "quota_type": 0,
+      "model_ratio": 0.04025,
+      "model_price": 0,
+      "owner_by": "",
+      "completion_ratio": 2,
+      "enable_groups": [
+        "pro"
+      ],
+      "supported_endpoint_types": [
+        "openai"
+      ]
+    },
+    {
+      "model_name": "cx/gpt-5.6-terra",
+      "vendor_id": 15,
+      "quota_type": 0,
+      "model_ratio": 0.1702,
+      "model_price": 0,
+      "owner_by": "",
+      "completion_ratio": 6,
+      "enable_groups": [
+        "pro"
+      ],
+      "supported_endpoint_types": [
+        "openai"
+      ]
+    },
+    {
+      "model_name": "kiro/gpt-5.6-sol",
+      "vendor_id": 15,
+      "quota_type": 0,
+      "model_ratio": 0.94875,
+      "model_price": 0,
+      "owner_by": "",
+      "completion_ratio": 6,
+      "enable_groups": [
+        "pro"
+      ],
+      "supported_endpoint_types": [
+        "openai"
+      ]
+    },
+    {
+      "model_name": "kiro/glm-5",
+      "vendor_id": -1018,
+      "quota_type": 0,
+      "model_ratio": 0.20125,
+      "model_price": 0,
+      "owner_by": "",
+      "completion_ratio": 3.2,
+      "enable_groups": [
+        "pro"
+      ],
+      "supported_endpoint_types": [
+        "openai"
+      ]
+    },
+    {
+      "model_name": "kiro/qwen3-coder-next",
+      "vendor_id": -1022,
+      "quota_type": 0,
+      "model_ratio": 0.0602025,
+      "model_price": 0,
+      "owner_by": "",
+      "completion_ratio": 5,
+      "enable_groups": [
+        "pro"
+      ],
+      "supported_endpoint_types": [
+        "openai"
+      ]
+    },
+    {
+      "model_name": "kiro/claude-opus-5.5",
+      "vendor_id": 16,
+      "quota_type": 0,
+      "model_ratio": 0.4209,
+      "model_price": 0,
+      "owner_by": "",
+      "completion_ratio": 5,
+      "enable_groups": [
+        "pro"
+      ],
+      "supported_endpoint_types": [
+        "openai"
+      ]
+    },
+    {
+      "model_name": "cx/gpt-6.1-terra",
+      "vendor_id": 15,
+      "quota_type": 0,
+      "model_ratio": 0.0851,
+      "model_price": 0,
+      "owner_by": "",
+      "completion_ratio": 5,
+      "enable_groups": [
+        "pro"
+      ],
+      "supported_endpoint_types": [
+        "openai"
+      ]
+    },
+    {
+      "model_name": "cmc/moonshotai/Kimi-K2.6",
+      "vendor_id": -1011,
+      "quota_type": 0,
+      "model_ratio": 0.21795375,
+      "model_price": 0,
+      "owner_by": "",
+      "completion_ratio": 4.210526,
+      "enable_groups": [
+        "pro"
+      ],
+      "supported_endpoint_types": [
+        "openai"
+      ]
+    },
+    {
+      "model_name": "kiro/claude-opus-4.6",
+      "vendor_id": 16,
+      "quota_type": 0,
+      "model_ratio": 0.526125,
+      "model_price": 0,
+      "owner_by": "",
+      "completion_ratio": 5,
+      "enable_groups": [
+        "pro"
+      ],
+      "supported_endpoint_types": [
+        "openai"
+      ]
+    },
+    {
+      "model_name": "cmc/meta/muse-spark-1.3",
+      "vendor_id": -1021,
+      "quota_type": 0,
+      "model_ratio": 0.34284375,
+      "model_price": 0,
+      "owner_by": "",
+      "completion_ratio": 3.4,
+      "enable_groups": [
+        "pro"
+      ],
+      "supported_endpoint_types": [
+        "openai"
+      ]
+    },
+    {
+      "model_name": "cmc/gpt-6-luna",
+      "vendor_id": 15,
+      "quota_type": 0,
+      "model_ratio": 0.02875,
+      "model_price": 0,
+      "owner_by": "",
+      "completion_ratio": 5,
+      "enable_groups": [
+        "pro"
+      ],
+      "supported_endpoint_types": [
+        "openai"
+      ]
+    },
+    {
+      "model_name": "kiro/claude-haiku-4.5",
+      "vendor_id": 16,
+      "quota_type": 0,
+      "model_ratio": 0.1955,
+      "model_price": 0,
+      "owner_by": "",
+      "completion_ratio": 5,
+      "enable_groups": [
+        "pro"
+      ],
+      "supported_endpoint_types": [
+        "openai"
+      ]
+    },
+    {
+      "model_name": "kiro/gpt-5.6-luna",
+      "vendor_id": 15,
+      "quota_type": 0,
+      "model_ratio": 0.04025,
+      "model_price": 0,
+      "owner_by": "",
+      "completion_ratio": 6,
+      "enable_groups": [
+        "pro"
+      ],
+      "supported_endpoint_types": [
+        "openai"
+      ]
+    },
+    {
+      "model_name": "cmc/meta/muse-spark-1.3-contributor",
+      "vendor_id": -1021,
+      "quota_type": 0,
+      "model_ratio": 0.0274275,
+      "model_price": 0,
+      "owner_by": "",
+      "completion_ratio": 2,
+      "enable_groups": [
+        "pro"
+      ],
+      "supported_endpoint_types": [
+        "openai"
+      ]
+    },
+    {
+      "model_name": "kiro/claude-opus-4.5",
+      "vendor_id": 16,
+      "quota_type": 0,
+      "model_ratio": 0.526125,
+      "model_price": 0,
+      "owner_by": "",
+      "completion_ratio": 5,
+      "enable_groups": [
+        "pro"
+      ],
+      "supported_endpoint_types": [
+        "openai"
+      ]
+    }
+  ],
+  "group_ratio": {
+    "cli": 1,
+    "default": 1,
+    "free": 1,
+    "pro": 2,
+    "vip": 2
+  },
+  "pricing_version": "a42d372ccf0b5dd13ecf71203521f9d2",
+  "success": true,
+  "supported_endpoint": {
+    "image-generation": {
+      "path": "/v1/images/generations",
+      "method": "POST"
+    },
+    "openai": {
+      "path": "/v1/chat/completions",
+      "method": "POST"
+    }
+  },
+  "usable_group": {
+    "cli": "cli",
+    "default": "default",
+    "free": "free",
+    "pro": "pro",
+    "vip": "vip"
+  },
+  "vendors": [
+    {
+      "id": 7,
+      "name": "Moonshot AI",
+      "icon": "Moonshot"
+    },
+    {
+      "id": 12,
+      "name": "OpenCode",
+      "icon": "OpenCode"
+    },
+    {
+      "id": 22,
+      "name": "Liquid",
+      "icon": "Liquid"
+    },
+    {
+      "id": 2,
+      "name": "AgnesAI",
+      "icon": "AgnesAI"
+    },
+    {
+      "id": 5,
+      "name": "StepFun (Global)",
+      "icon": "Stepfun"
+    },
+    {
+      "id": 11,
+      "name": "Z.AI",
+      "icon": "ZAI"
+    },
+    {
+      "id": 18,
+      "name": "Google",
+      "icon": "Gemini.Color"
+    },
+    {
+      "id": 19,
+      "name": "MiniMax",
+      "icon": "Minimax.Color"
+    },
+    {
+      "id": 21,
+      "name": "Upstage",
+      "icon": "Upstage.Color"
+    },
+    {
+      "id": 6,
+      "name": "Meta",
+      "icon": "MetaAI.Color"
+    },
+    {
+      "id": 23,
+      "name": "HappyHorse",
+      "icon": "HappyHorse"
+    },
+    {
+      "id": 24,
+      "name": "Tencent",
+      "icon": "Hunyuan.Color"
+    },
+    {
+      "id": -1011,
+      "name": "Moonshot",
+      "icon": "Moonshot"
+    },
+    {
+      "id": -1018,
+      "name": "智谱",
+      "icon": "Zhipu.Color"
+    },
+    {
+      "id": 4,
+      "name": "Nvidia",
+      "icon": "Nvidia.Color"
+    },
+    {
+      "id": 8,
+      "name": "Cohere",
+      "icon": "Cohere"
+    },
+    {
+      "id": 9,
+      "name": "xAI",
+      "icon": "XAI"
+    },
+    {
+      "id": 16,
+      "name": "Anthropic",
+      "icon": "Claude.Color"
+    },
+    {
+      "id": 20,
+      "name": "ByteDance",
+      "icon": "ByteDance.Color"
+    },
+    {
+      "id": 26,
+      "name": "Dots",
+      "icon": "Dots"
+    },
+    {
+      "id": -1010,
+      "name": "Mistral",
+      "icon": "Mistral.Color"
+    },
+    {
+      "id": 10,
+      "name": "SenseNova",
+      "icon": "SenseNova.Color"
+    },
+    {
+      "id": -1021,
+      "name": "讯飞",
+      "icon": "Spark.Color"
+    },
+    {
+      "id": 27,
+      "name": "Nex",
+      "icon": "Nex"
+    },
+    {
+      "id": 1,
+      "name": "Poolside",
+      "icon": "Poolside.Color"
+    },
+    {
+      "id": 3,
+      "name": "Alibaba",
+      "icon": "AlibabaCloud.Color"
+    },
+    {
+      "id": 25,
+      "name": "Atria",
+      "icon": "Atria"
+    },
+    {
+      "id": 13,
+      "name": "Xiaomi",
+      "icon": "XiaomiMiMo"
+    },
+    {
+      "id": 14,
+      "name": "AntGroup",
+      "icon": "AntGroup.Color"
+    },
+    {
+      "id": 15,
+      "name": "OpenAI",
+      "icon": "OpenAI"
+    },
+    {
+      "id": 17,
+      "name": "DeepSeek",
+      "icon": "DeepSeek.Color"
+    },
+    {
+      "id": -1022,
+      "name": "阿里巴巴",
+      "icon": "Qwen.Color"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+/api/oauth/github => ERR(403) 响应状态代码未指示成功: 403 (Forbidden)。
+/api/oauth/google => ERR(400) 响应状态代码未指示成功: 400 (Bad Request)。
+/api/oauth/telegram => ERR(403) 响应状态代码未指示成功: 403 (Forbidden)。
+/api/oauth/discord => ERR(403) 响应状态代码未指示成功: 403 (Forbidden)。
+/api/user/checkin => ERR(401) 响应状态代码未指示成功: 401 (Unauthorized)。
+/api/user/self => ERR(401) 响应状态代码未指示成功: 401 (Unauthorized)。
+/api/user/login => ERR(401) 响应状态代码未指示成功: 401 (Unauthorized)。
+/api/user/register => ERR(403) 响应状态代码未指示成功: 403 (Forbidden)。
+/api/user/affiliate => ERR(401) 响应状态代码未指示成功: 401 (Unauthorized)。
+/api/user/tasks => ERR(401) 响应状态代码未指示成功: 401 (Unauthorized)。
+/api/user/signin => ERR(401) 响应状态代码未指示成功: 401 (Unauthorized)。
+/api/announcement => ERR(404) 响应状态代码未指示成功: 404 (Not Found)。
+/api/user/dashboard => ERR(401) 响应状态代码未指示成功: 401 (Unauthorized)。
+/api/user/quota => ERR(401) 响应状态代码未指示成功: 401 (Unauthorized)。
+/api/token/ => ERR(401) 响应状态代码未指示成功: 401 (Unauthorized)。
+/api/models => ERR(401) 响应状态代码未指示成功: 401 (Unauthorized)。
+/api/v1/models => ERR(404) 响应状态代码未指示成功: 404 (Not Found)。

@@ -1,0 +1,143 @@
+{
+  "data": {
+    "HeaderNavModules": "",
+    "SidebarModulesAdmin": "",
+    "announcements": [
+      {
+        "content": "**Referral sudah aktif** — undang teman, kalian berdua dapat. Kamu dapat **$5** per pendaftaran, dan mereka dapat **$20** tambahan di atas **$50** kredit selamat datang, jadi **$70** di awal. Satu bonus per orang: device, email, akun Discord, atau jaringan yang sama tidak bisa klaim dua kali. Akun baru hanya lewat Discord.",
+        "extra": "Referral: $5 kamu, $20 untuk mereka",
+        "id": 7,
+        "publishDate": "2026-12-01T17:30:00+08:00",
+        "type": "success"
+      },
+      {
+        "content": "**Referral is live** — invite a friend and both of you get paid. You earn **$5** per sign-up, and they get **$20** on top of the **$50** welcome credit, so **$70** to start. One bonus per person: the same device, email, Discord account or network cannot claim twice. New accounts are Discord-only.",
+        "extra": "Referral: $5 you, $20 for them",
+        "id": 6,
+        "publishDate": "2026-12-01T17:30:00+08:00",
+        "type": "success"
+      },
+      {
+        "content": "🔄 **Kuota free tier telah di-reset**\n\nKuota harian bersama free tier sudah di-reset. Daftar model free tier juga telah diperbarui.\n\n**Sekarang tersedia di free tier:** Grok 4.5 / 4.6 / 4.7 (termasuk `liberated`), GLM 5.3 Flash, DeepSeek V4 Flash 0731, MiniMax M2.7, dan model standar gratis lainnya.\n\n**Dukungan:** Bantuan top-up crypto sementara lewat tiket dan DM. Sertakan bukti pembayaran dan detail dompet.",
+        "extra": "Reset free tier · Daftar model diperbarui · Dukungan crypto",
+        "id": 5,
+        "publishDate": "2026-11-23T13:06:00+08:00",
+        "type": "success"
+      },
+      {
+        "content": "🔄 **Free tier quota has been reset**\n\nThe shared daily free-tier quota has been reset. The free model list has also been updated.\n\n**Now available on the free tier:** Grok 4.5 / 4.6 / 4.7 (including `liberated`), GLM 5.3 Flash, DeepSeek V4 Flash 0731, MiniMax M2.7, and other standard free models.\n\n**Support:** Crypto top-up help is handled by ticket and DM while ticket support is being restored. Include payment proof and wallet details.",
+        "extra": "Free tier reset · Model list updated · Crypto support",
+        "id": 4,
+        "publishDate": "2026-11-23T13:06:00+08:00",
+        "type": "success"
+      }
+    ],
+    "announcements_enabled": true,
+    "api_info": [],
+    "api_info_enabled": true,
+    "chats": [
+      {
+        "Cherry Studio": "cherrystudio://providers/api-keys?v=1&data={cherryConfig}"
+      },
+      {
+        "AionUI": "aionui://provider/add?v=1&data={aionuiConfig}"
+      },
+      {
+        "流畅阅读": "fluentread"
+      },
+      {
+        "CC Switch": "ccswitch"
+      },
+      {
+        "DeepChat": "deepchat://provider/install?v=1&data={deepchatConfig}"
+      },
+      {
+        "AQBot": "aqbot://providers?{aqbotConfig}"
+      },
+      {
+        "Lobe Chat 官方示例": "https://chat-preview.lobehub.com/?settings={\"keyVaults\":{\"openai\":{\"apiKey\":\"{key}\",\"baseURL\":\"{address}/v1\"}}}"
+      },
+      {
+        "AI as Workspace": "https://aiaw.app/set-provider?provider={\"type\":\"openai\",\"settings\":{\"apiKey\":\"{key}\",\"baseURL\":\"{address}/v1\",\"compatibility\":\"strict\"}}"
+      },
+      {
+        "AMA 问天": "ama://set-api-key?server={address}&key={key}"
+      },
+      {
+        "OpenCat": "opencat://team/join?domain={address}&token={key}"
+      }
+    ],
+    "checkin_enabled": true,
+    "custom_currency_exchange_rate": 1,
+    "custom_currency_symbol": "¤",
+    "data_export_default_time": "hour",
+    "default_collapse_sidebar": false,
+    "default_use_auto_group": false,
+    "demo_site_enabled": false,
+    "discord_client_id": "1560641616753066135",
+    "discord_oauth": true,
+    "display_in_currency": true,
+    "docs_link": "/docs",
+    "email_verification": true,
+    "enable_batch_update": true,
+    "enable_data_export": true,
+    "enable_drawing": true,
+    "enable_task": true,
+    "faq": [],
+    "faq_enabled": true,
+    "footer_html": "HowToFix",
+    "github_client_id": "",
+    "github_oauth": false,
+    "linuxdo_client_id": "",
+    "linuxdo_minimum_trust_level": 0,
+    "linuxdo_oauth": false,
+    "logo": "/logo.png?v=20261112",
+    "mj_notify_enabled": false,
+    "oidc_authorization_endpoint": "",
+    "oidc_client_id": "",
+    "oidc_display_name": "OIDC",
+    "oidc_enabled": false,
+    "passkey_allow_insecure": false,
+    "passkey_attachment": "",
+    "passkey_display_name": "HowToFix",
+    "passkey_login": false,
+    "passkey_rp_id": "api.howtofix.id",
+    "passkey_rp_ids": [
+      "api.howtofix.id"
+    ],
+    "passkey_user_verification": "preferred",
+    "password_login_enabled": true,
+    "password_login_encryption_enabled": false,
+    "password_register_enabled": false,
+    "price": 20000,
+    "privacy_policy_enabled": false,
+    "quota_display_type": "USD",
+    "quota_per_unit": 500000,
+    "register_enabled": true,
+    "roblox_base_domain": "roblox.howtofix.id",
+    "self_use_mode_enabled": false,
+    "server_address": "https://api.howtofix.id",
+    "setup": true,
+    "start_time": 1796645321,
+    "system_name": "HowToFix",
+    "telegram_bot_name": "",
+    "telegram_oauth": false,
+    "telegram_oauth_configured": false,
+    "theme": "default",
+    "turnstile_check": true,
+    "turnstile_site_key": "0x4AAAAAAGBcvoAkx1MJpdxM",
+    "upstream_maintenance_allow_admin": true,
+    "upstream_maintenance_enabled": false,
+    "upstream_maintenance_eta": "10–20 minutes",
+    "upstream_maintenance_group": "all",
+    "upstream_maintenance_message": "Upstream AI provider clusters are undergoing scheduled capacity expansion and node synchronization. Requests will resume shortly.",
+    "uptime_kuma_enabled": true,
+    "usd_exchange_rate": 20000,
+    "user_agreement_enabled": false,
+    "version": "v1.0.0-rc.38",
+    "wechat_login": false,
+    "wechat_qrcode": ""
+  },
+  "message": "",
+  "success": true
+}
