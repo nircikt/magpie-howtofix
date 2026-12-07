@@ -156,7 +156,10 @@ test("Discord login opens the system browser and asks for nothing", async () => 
   assert.equal(method.prompts, undefined)
   const auth = await method.authorize({})
   assert.equal(stateCalled, true)
-  assert.ok(auth.url.includes("/api/oauth/discord?state=flow-abc"))
+  assert.ok(auth.url.startsWith("https://discord.com/oauth2/authorize?"))
+  assert.ok(auth.url.includes("client_id=1560641616753066135"))
+  assert.ok(auth.url.includes("redirect_uri=https%3A%2F%2Fhowtofix.id%2Foauth%2Fdiscord"))
+  assert.ok(auth.url.includes("state=flow-abc"))
   assert.equal(auth.opened, false) // ordinary system browser, not an isolated profile
   assert.equal(typeof auth.callback, "function")
 })

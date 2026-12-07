@@ -5,6 +5,7 @@ import { PROVIDER, UA } from "./provider.mjs"
 import { CODES, asApiError, codeOfBody, errorResponse, messageOfBody } from "./errors.mjs"
 import { keyOf } from "./auth.mjs"
 import { modelsResponse, staticModels } from "./catalog.mjs"
+import { upstreamPath } from "./url.mjs"
 
 const MODELS_PATH = /\/models\/?$/u
 const CHAT_PATH = /\/chat\/completions\/?$/u
@@ -54,7 +55,7 @@ export function createRelay({ getAuth, client, catalogReader, checkinKeeper, opt
 
     const url = typeof input === "string" ? input : input instanceof URL ? input.toString() : (input?.url ?? "")
     const method = String(init?.method ?? (input instanceof Request ? input.method : "GET")).toUpperCase()
-    const path = String(url).split("?")[0]
+    const path = upstreamPath(url)
 
     // Kick the daily check-in keeper on any authenticated request (non-blocking).
     if (checkinKeeper && !options.disableAutoCheckin) checkinKeeper.kick(getAuth)
@@ -76,7 +77,7 @@ export function createRelay({ getAuth, client, catalogReader, checkinKeeper, opt
 
     let res
     try {
-      res = await client.gateway(path, {
+      res = await client.gateway(url, {
         token,
         rawBody: bodyText,
         stream,

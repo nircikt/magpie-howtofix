@@ -4,6 +4,13 @@
 // new-api auth accepts `Authorization: Bearer <token>` for both dashboard PAT and
 // (on /v1) the sk- key; session is passed as a Cookie header.
 import { API_BASE, ORIGIN, UA, REQUEST_TIMEOUT_MS, CHAT_TIMEOUT_MS, CONFIG_TIMEOUT_MS } from "./provider.mjs"
+import { upstreamUrl } from "./url.mjs"
+
+// Discord OAuth constants captured live from the site's own login button
+// (2026-12-07). The callback lives at the site root, not under /api.
+export const DISCORD_CLIENT_ID = "1560641616753066135"
+export const DISCORD_REDIRECT_URI = "https://howtofix.id/oauth/discord"
+export const DISCORD_SCOPE = "identify openid guilds.join"
 
 export function parseCookieString(raw) {
   const out = {}
@@ -59,7 +66,7 @@ export function createClient({ fetchImpl = globalThis.fetch } = {}) {
       payload = typeof bodyText === "string" ? bodyText : JSON.stringify(bodyText)
       if (!h.has("content-type")) h.set("content-type", "application/json")
     }
-    const res = await fetchImpl(`${API_BASE}${path}`, {
+    const res = await fetchImpl(upstreamUrl(path, API_BASE), {
       method,
       headers: h,
       body: payload,
@@ -174,18 +181,27 @@ export function createClient({ fetchImpl = globalThis.fetch } = {}) {
     },
 
     // POST /api/oauth/state - start a Discord login flow. new-api returns
-    // { success, data: { flow_token, expires_at } }; the redirect_uri is fixed
-    // to the site (/api/oauth/discord) by the Discord app, so it cannot point
-    // at a plugin loopback. The browser opens that URL and the session stays
-    // in the browser; the plugin then reads the access token from it.
+    // { success, data: { flow_token, expires_at } }; the plugin then builds the
+    // Discord authorize URL itself (see discordAuthorizeUrl).
     async oauthState(provider = "discord", intent = "login", { signal } = {}) {
       return console("/oauth/state", { method: "POST", body: { provider, intent }, signal })
     },
 
-    // GET /api/oauth/discord?state=<flow_token> - 302 to Discord authorize.
-    // The plugin never fetches this itself; the system browser does.
-    oauthAuthorizeUrl(state) {
-      return `${ORIGIN}/api/oauth/discord?state=${encodeURIComponent(state)}`
+    // Discord authorize URL, matching what the site's own "Continue with Discord"
+    // button navigates to (captured live 2026-12-07):
+    //   https://discord.com/oauth2/authorize
+    //     ?client_id=1560641616753066135
+    //     &redirect_uri=https%3A%2F%2Fhowtofix.id%2Foauth%2Fdiscord
+    //     &response_type=code&scope=identify%20openid%20guilds.join&state=<flow_token>
+    // Note the callback is /oauth/discord (site root), NOT /api/oauth/discord.
+    discordAuthorizeUrl(state) {
+      const url = new URL("https://discord.com/oauth2/authorize")
+      url.searchParams.set("client_id", DISCORD_CLIENT_ID)
+      url.searchParams.set("redirect_uri", DISCORD_REDIRECT_URI)
+      url.searchParams.set("response_type", "code")
+      url.searchParams.set("scope", DISCORD_SCOPE)
+      url.searchParams.set("state", String(state))
+      return url.toString()
     },
 
     // GET /api/user/checkin via alias for readability in tests

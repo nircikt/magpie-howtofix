@@ -185,7 +185,7 @@ export function howtofixAuth({ client } = {}) {
           const res = await client.oauthState("discord", "login")
           const state = String(res?.data?.data?.flow_token ?? "")
           if (state) {
-            url = client.oauthAuthorizeUrl(state)
+            url = client.discordAuthorizeUrl(state)
             instructions = "已在系统浏览器打开 Discord 授权页。完成授权后停留在页面上即可，插件会自动读取浏览器会话并完成登录（无需粘贴任何内容）。"
           }
         } catch {
