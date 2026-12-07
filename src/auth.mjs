@@ -71,21 +71,55 @@ function assertLogin(res, label) {
   return res.data
 }
 
-// Pick the first usable API key from GET /api/token/. new-api returns
-// { data: [{ id, name, status, ... }] }; the plaintext key needs POST /:id/key.
+// Pick the first usable API key from GET /api/token/. This build paginates:
+//   { data: { page, page_size, total, items: [{ id, key, status, name, ... }] } }
+// and already includes the plaintext `key`, so no reveal call is needed; the
+// older { data: [...] } shape is still accepted.
+export function tokenRows(payload) {
+  const d = payload?.data
+  if (!d) return []
+  if (Array.isArray(d)) return d
+  if (Array.isArray(d.items)) return d.items
+  if (Array.isArray(d.data)) return d.data
+  return []
+}
+
 export async function revealFirstKey(client, { cookies, token, signal } = {}) {
-  const listed = assertLogin(await client.tokens({ cookies, token, signal }), "读取 API Key 列表")
-  const rows = Array.isArray(listed?.data) ? listed.data : (Array.isArray(listed) ? listed : [])
+  const res = await client.tokens({ cookies, token, signal })
+  if (res.status !== 200 || res.data?.success === false) {
+    throw new ApiError(`读取 API Key 列表失败：HTTP ${res.status}${detailOf(res)}`, { status: 502, code: CODES.upstreamError })
+  }
+  const rows = tokenRows(res.data)
   for (const row of rows) {
-    if (row && row.status !== undefined && Number(row.status) !== 1) continue
-    if (!row?.id) continue
+    if (!row || (row.status !== undefined && Number(row.status) !== 1)) continue
+    // The list masks the key (e.g. "hcR3****xdsg"), so the plaintext always
+    // comes from POST /api/token/:id/key.
+    const inline = String(row.key ?? "").trim()
+    if (isPlainKey(inline)) return { key: inline, name: String(row.name ?? ""), id: row.id }
+    if (!row.id) continue
     const revealed = await client.tokenKey(row.id, { cookies, token, signal })
-    const key = String(revealed?.data?.key ?? revealed?.data?.data?.key ?? "").trim()
-    if (key.startsWith("sk-")) {
-      return { key, name: String(row.name ?? ""), id: row.id }
-    }
+    const key = String(revealed?.data?.data?.key ?? revealed?.data?.key ?? "").trim()
+    if (isPlainKey(key)) return { key, name: String(row.name ?? ""), id: row.id }
   }
   return { key: "", name: "", id: "" }
+}
+
+// A usable key is long and unmasked; "hcR3****xdsg" must never be treated as one.
+export function isPlainKey(value) {
+  const s = String(value ?? "").trim()
+  return s.startsWith("sk-") && s.length > 20 && !s.includes("*")
+}
+
+// Create a key when the account has none, so a fresh sign-up still relays.
+export async function createKey(client, { cookies, token, name = "magpie", signal } = {}) {
+  const res = await client.createToken({ name, unlimited_quota: true, remain_quota: 0, expired_time: -1 }, { cookies, token, signal })
+  if (res.status !== 200 || res.data?.success === false) {
+    throw new ApiError(`创建 API Key 失败：HTTP ${res.status}${detailOf(res)}`, { status: 502, code: CODES.upstreamError })
+  }
+  // Some builds return the key inline; otherwise re-read the list.
+  const inline = String(res.data?.data?.key ?? "").trim()
+  if (inline.startsWith("sk-")) return { key: inline, name, id: res.data?.data?.id }
+  return revealFirstKey(client, { cookies, token, signal })
 }
 
 export async function loginWithKey({ key, client, fetchImpl } = {}) {
@@ -144,8 +178,12 @@ export async function loginWithSession({ cookie, userToken, client, signal } = {
   let revealed = { key: "", name: "", id: "" }
   try {
     revealed = await revealFirstKey(client, { cookies: jar, token: tok, signal })
+    if (!revealed.key) {
+      // No key yet: create one so the same login serves relay + checkin.
+      revealed = await createKey(client, { cookies: jar, token: tok, signal })
+    }
   } catch {
-    // Session is valid but no key yet: user must create one in the console.
+    // Session is valid but keys are unavailable; relay will report it.
   }
 
   return {
@@ -172,47 +210,97 @@ export async function loginWithSession({ cookie, userToken, client, signal } = {
 export function howtofixAuth({ client } = {}) {
   return [
     {
-      // No prompts at all: the host opens the system browser, the user finishes
-      // Discord authorization there, and the plugin picks the resulting session
-      // up from the local browser profile. Nothing is pasted by hand.
+      // Prompt-free Discord login. Reading the user's own browser is impossible
+      // (memory-only access token, HttpOnly refresh cookie behind an exclusive
+      // sqlite lock), so we open an ordinary Chrome window with its own
+      // persistent profile and read the cookie over CDP. See cdp-login.mjs.
       type: "oauth",
-      label: "Discord 授权登录（系统浏览器，自动完成）",
+      label: "Discord 授权登录（普通浏览器窗口，自动完成）",
 
-      async authorize(inputs, ctx = {}) {
-        let url = SIGN_IN_URL
-        let instructions = "正在用系统浏览器打开 HowToFix 登录页，请在浏览器里用 Discord 完成授权；登录完成后插件会自动继续，不需要粘贴任何内容。"
+      async authorize(_inputs, ctx = {}) {
+        let exe = ""
         try {
-          const res = await client.oauthState("discord", "login")
-          const state = String(res?.data?.data?.flow_token ?? "")
-          if (state) {
-            url = client.discordAuthorizeUrl(state)
-            instructions = "已在系统浏览器打开 Discord 授权页。完成授权后停留在页面上即可，插件会自动读取浏览器会话并完成登录（无需粘贴任何内容）。"
+          const { chromeCandidates } = await import("./cdp-login.mjs")
+          exe = chromeCandidates()[0] ?? ""
+        } catch { /* handled below */ }
+        if (!exe) {
+          return {
+            type: "failed",
+            error: "没有找到 Chrome / Edge / Brave 浏览器，无法自动登录；请改用粘贴 sk- API Key 的方式。",
           }
-        } catch {
-          // Fall back to the plain sign-in page; polling still works once logged in.
+        }
+
+        const state = {
+          port: 0,
+          child: null,
+          target: null,
+          started: false,
         }
 
         return {
-          url,
-          opened: false, // ordinary system browser, not an isolated profile
+          url: SIGN_IN_URL,
+          opened: true, // this method launches the window itself
           method: "auto",
-          instructions,
+          instructions: "已打开一个普通 Chrome 窗口（使用插件自己的配置目录，外观与平常一致）。请在窗口里点 Continue with Discord 完成授权；授权成功后插件会自动读取会话并完成登录，不需要粘贴任何内容。",
 
           async callback(_value, { signal } = {}) {
+            const cdp = await import("./cdp-login.mjs")
             try {
-              const hit = await waitForBrowserToken({ client, signal })
-              if (!hit?.token) {
+              // Reuse a browser window this plugin already launched; otherwise
+              // start one. The profile directory is single-instance, so a
+              // second launch would join the first and lose the debug port.
+              const running = await cdp.findRunningCdp()
+              if (running) {
+                state.port = running.port
+                state.started = false
+              } else {
+                state.port = await cdp.findFreePort()
+                state.child = cdp.launchBrowser({
+                  exe,
+                  port: state.port,
+                  profileDir: cdp.CDP_PROFILE_DIR,
+                  url: SIGN_IN_URL,
+                })
+                state.started = true
+              }
+              state.target = await cdp.waitForTarget(state.port, { tries: 60, signal })
+
+              // Wait for a real signed-in session (console route + refresh cookie),
+              // then refresh from inside the page so the browser keeps its cookie.
+              const session = await cdp.waitForSession({
+                port: state.port,
+                timeoutMs: 5 * 60_000,
+                signal,
+              })
+              if (!session.ready) {
                 return {
                   type: "failed",
-                  error: hit?.timedOut
-                    ? "在浏览器里没有检测到已登录的 HowToFix 会话。请确认已在打开的浏览器中完成 Discord 授权（或先在该浏览器登录一次），然后重试。"
-                    : "没有读到浏览器里的 HowToFix 会话，请重试。",
+                  error: "在打开的浏览器里没有检测到 HowToFix 登录。请在窗口里完成 Discord 授权后重试（窗口配置会保留，下一次更快）。",
                 }
               }
-              return await loginWithSession({ userToken: hit.token, client, signal })
+              const target = session.target ?? state.target
+              const fresh = await cdp.refreshInsidePage(target.webSocketDebuggerUrl)
+              if (!fresh.ok) {
+                return {
+                  type: "failed",
+                  error: `已在浏览器里登录，但读取会话失败（${fresh.status || "无响应"}${fresh.message ? `：${fresh.message}` : ""}）。请在窗口里刷新页面后重试。`,
+                }
+              }
+              const result = await loginWithSession({ userToken: fresh.accessToken, client, signal })
+              result.metadata.authVia = "browser-cdp"
+              if (fresh.user?.email) result.metadata.email = String(fresh.user.email)
+              if (fresh.user?.id) result.metadata.userId = fresh.user.id
+              if (fresh.user?.display_name) result.metadata.displayName = String(fresh.user.display_name)
+              if (fresh.user?.group) result.metadata.group = String(fresh.user.group)
+              return result
             } catch (error) {
               if (error?.name === "AbortError") return { type: "failed", error: "登录已取消" }
               return { type: "failed", error: String(error?.message ?? error ?? "登录失败") }
+            } finally {
+              // Only close a window we started; leave a reused one alone.
+              if (state.started) {
+                try { state.child?.kill() } catch { /* ignore */ }
+              }
             }
           },
         }

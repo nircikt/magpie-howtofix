@@ -152,6 +152,11 @@ export function createClient({ fetchImpl = globalThis.fetch } = {}) {
       return console(`/token/${encodeURIComponent(id)}/key`, { method: "POST", cookies, token, body: {}, signal })
     },
 
+    // POST /api/token/ - create an API key
+    async createToken(body, { cookies, token, signal } = {}) {
+      return console("/token/", { method: "POST", cookies, token, body, signal })
+    },
+
     // GET /api/user/access_tokens - PAT list (newer new-api)
     async pats({ cookies, token, signal } = {}) {
       return console("/user/access_tokens", { cookies, token, signal })
