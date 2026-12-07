@@ -172,6 +172,63 @@ export function howtofixAuth({ client } = {}) {
   return [
     {
       type: "oauth",
+      label: "Discord 授权登录（系统默认浏览器）",
+      get prompts() {
+        return [
+          {
+            type: "text",
+            key: "token",
+            message: "授权完成后，把浏览器地址栏/DevTools 里的 access token（eyJ...）粘贴到这里，完成登录",
+            placeholder: "eyJhbGciOi…",
+            validate: (v) => {
+              const s = String(v ?? "").trim()
+              if (!s) return "请在浏览器完成 Discord 授权后粘贴 access token"
+              return undefined
+            },
+          },
+          {
+            type: "text",
+            key: "turnstile",
+            message: "可选：签到页的 Cloudflare Turnstile token（用于自动领积分）",
+            placeholder: "留空则签到时提示",
+          },
+        ]
+      },
+      async authorize(inputs, ctx = {}) {
+        // Start the site's Discord OAuth flow. The redirect_uri is fixed to
+        // howtofix.id by its Discord app, so the session lands in the browser;
+        // the user copies the access token back into the prompt above.
+        let url = SIGN_IN_URL
+        let instructions = "正在用系统默认浏览器打开 HowToFix 的 Discord 授权页…"
+        try {
+          const res = await client.oauthState("discord", "login")
+          const state = String(res?.data?.data?.flow_token ?? "")
+          if (state) {
+            url = client.oauthAuthorizeUrl(state)
+            instructions = "已用系统默认浏览器打开 Discord 授权页。完成授权后，从浏览器复制 access token（eyJ...）粘到输入框，即可登录并自动启用签到。"
+          }
+        } catch {
+          instructions = `没能发起 OAuth，请用系统默认浏览器打开 ${SIGN_IN_URL} 完成 Discord 登录，再粘贴 access token。`
+        }
+        return {
+          url,
+          opened: false, // let the host use the ordinary system browser, not an isolated profile
+          method: "auto",
+          instructions,
+          callback: async () => {
+            const token = String(inputs?.token ?? "").trim()
+            if (!token) throw new Error("没有拿到 access token：请在浏览器完成 Discord 授权后复制 JWT 粘贴到输入框")
+            const turnstile = String(inputs?.turnstile ?? "").trim()
+            const result = await loginWithSession({ userToken: token, client })
+            if (turnstile) result.metadata.turnstileToken = turnstile
+            return result
+          },
+        }
+      },
+    },
+
+    {
+      type: "oauth",
       label: "粘贴 sk- API Key（最快，仅反代）",
       get prompts() {
         return [{

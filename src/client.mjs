@@ -173,6 +173,21 @@ export function createClient({ fetchImpl = globalThis.fetch } = {}) {
       return console("/user/aff", { cookies, token, signal })
     },
 
+    // POST /api/oauth/state - start a Discord login flow. new-api returns
+    // { success, data: { flow_token, expires_at } }; the redirect_uri is fixed
+    // to the site (/api/oauth/discord) by the Discord app, so it cannot point
+    // at a plugin loopback. The browser opens that URL and the session stays
+    // in the browser; the plugin then reads the access token from it.
+    async oauthState(provider = "discord", intent = "login", { signal } = {}) {
+      return console("/oauth/state", { method: "POST", body: { provider, intent }, signal })
+    },
+
+    // GET /api/oauth/discord?state=<flow_token> - 302 to Discord authorize.
+    // The plugin never fetches this itself; the system browser does.
+    oauthAuthorizeUrl(state) {
+      return `${ORIGIN}/api/oauth/discord?state=${encodeURIComponent(state)}`
+    },
+
     // GET /api/user/checkin via alias for readability in tests
     async chat({ token, bodyText, stream, signal, headers, timeout }) {
       return gateway("/chat/completions", { token, bodyText, stream, signal, headers, timeout })

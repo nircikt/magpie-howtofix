@@ -26,7 +26,7 @@
 - `sk-` API Key（控制台创建，走 `https://api.howtofix.id/v1`）
 - dashboard session Cookie / access token（走 `https://howtofix.id/api/user/*`，用于签到、额度、推荐）
 
-本插件提供 3 个 magpie 登录入口：① 粘贴 sk- Key（最快，仅反代）；② 浏览器 Discord 登录后导入 Cookie/令牌（含签到积分）；③ Key + Cookie（反代 + 签到）。密码登录需要浏览器过 Turnstile，不做自动化（也不伪造 token）。
+本插件提供 4 个 magpie 登录入口：① **Discord 授权登录（系统默认浏览器）**——自动调站点 OAuth 并用系统默认浏览器拉起授权页，不隔离、不自启浏览器 profile；② 粘贴 sk- Key（最快，仅反代）；③ 浏览器 access token / Cookie 导入（含签到积分）；④ Key + Cookie。密码登录需要浏览器过 Turnstile，不做自动化（也不伪造 token）。
 
 ### 1.2 可调用的模型（98 个，免费/付费标注）
 
@@ -91,11 +91,12 @@ magpie provider on howtofix
 
 ## 3. 登录
 
-在 magpie 里给 `howtofix` 添加账号，三种方式任选：
+在 magpie 里给 `howtofix` 添加账号，四种方式任选：
 
-1. **粘贴 sk- API Key（最快，仅反代）**：控制台 → API Keys 创建；只做模型调用，不能签到。
-2. **浏览器登录导入（Discord → access token / Cookie，含签到积分）**：先在浏览器打开 <https://howtofix.id/sign-in> 用 Discord 登录；打开 DevTools → Network，刷新控制台，点任意 `/api/` 请求 → Request Headers → 复制 `Authorization: Bearer` 后面那串 JWT（`eyJ...`），粘进登录框。插件用它读 `/api/user/self` 和 `/api/token/`，解出第一个 sk- key，一份凭据同时用于反代 + 签到 + 推荐。老版本站点可粘贴整行 Cookie（含 `new_api_refresh=`）。可选填 Turnstile token 用于自动签到。
-3. **API Key + Cookie**：手工同时提供，反代 + 签到。
+1. **Discord 授权登录（系统默认浏览器，推荐）**：点登录时插件先调 `POST /api/oauth/state` 发起 Discord 流程，再用**系统默认浏览器**打开授权页（`opened:false`，不隔离浏览器、不自启 Chrome profile）；完成授权后从浏览器复制 access token（JWT `eyJ...`，DevTools → Network → 任意 `/api/` 请求的 `Authorization: Bearer` 后面那段）粘回输入框，插件读 `/api/user/self` + `/api/token/` 自动解出 sk- key，启用反代与签到。可选填 Turnstile token。站点 OAuth 的 redirect_uri 由它自己的 Discord app 固定，因此 token 回传只能经浏览器粘贴。
+2. **粘贴 sk- API Key（最快，仅反代）**：控制台 → API Keys 创建；只做模型调用，不能签到。
+3. **浏览器 access token / Cookie 导入（含签到积分）**：先在浏览器打开 <https://howtofix.id/sign-in> 用 Discord 登录，复制 access token（同上）或整行 Cookie（`new_api_refresh=`）粘进登录框；可选填 Turnstile token。
+4. **API Key + Cookie**：手工同时提供，反代 + 签到。
 
 ## 4. 使用中会调用的模型
 

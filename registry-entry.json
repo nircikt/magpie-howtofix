@@ -4,5 +4,5 @@
   "description": "One API key for Claude, GPT and Gemini. OpenAI-compatible gateway at api.howtofix.id/v1.",
   "homepage": "https://howtofix.id",
   "repository": "https://github.com/nircikt/magpie-howtofix",
-  "version": "0.1.1"
+  "version": "0.2.0"
 }

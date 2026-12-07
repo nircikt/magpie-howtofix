@@ -139,9 +139,32 @@ test("relay maps 402 to quota_exceeded and 429 to rate_limited", async () => {
   assert.equal(r429.headers.get("retry-after"), "7")
 })
 
-test("plugin exposes 3 auth methods and checkin hook", async () => {
+test("Discord browser login starts OAuth flow and opens system browser", async () => {
+  let stateCalled = false
+  const client = createClient({ fetchImpl: mockFetch((url, init) => {
+    if (url.includes("/api/oauth/state")) {
+      stateCalled = true
+      assert.equal(init.method, "POST")
+      return jsonResponse(200, { success: true, data: { flow_token: "flow-abc", expires_at: 0 } })
+    }
+    return jsonResponse(200, { success: true, data: { email: "u@example.com", group: "default" } })
+  }) })
+  const { howtofixAuth } = await import("../src/auth.mjs")
+  const method = howtofixAuth({ client })[0]
+  assert.equal(method.label, "Discord 授权登录（系统默认浏览器）")
+  const auth = await method.authorize({ token: "{{ACCESS_TOKEN_hmmizvog}}" })
+  assert.equal(stateCalled, true)
+  assert.ok(auth.url.includes("/api/oauth/discord?state=flow-abc"))
+  assert.equal(auth.opened, false) // host uses ordinary default browser, not isolated
+  const result = await auth.callback()
+  assert.equal(result.type, "success")
+  assert.equal(result.metadata.userToken, "{{ACCESS_TOKEN_hmmizvog}}")
+})
+
+test("plugin exposes 4 auth methods and checkin hook", async () => {
   const p = await HowToFixPlugin({}, {})
-  assert.equal(p.auth.methods.length, 3)
+  assert.equal(p.auth.methods.length, 4)
+  assert.equal(p.auth.methods[0].label, "Discord 授权登录（系统默认浏览器）")
   assert.equal(typeof p.auth.checkin, "function")
   assert.equal(p.provider.id, "howtofix")
 })
