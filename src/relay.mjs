@@ -113,6 +113,17 @@ export function createRelay({ getAuth, client, catalogReader, checkinKeeper, opt
     }
     if (parsed.status === 429) {
       const retryAfter = res.headers?.get?.("retry-after") ?? "20"
+      // The site's shared free pool reports a stable code. Name it plainly so a
+      // "model does not respond" report is diagnosed in one line.
+      const dailyPool = /free_group_daily_quota_reached|Daily quota reached/iu.test(`${code} ${message}`)
+      if (dailyPool) {
+        return errorResponse(
+          429,
+          CODES.rateLimited,
+          `HowToFix 站点共享免费额度已用尽（非 VIP 用户共用每日 $300 池，额度重置前所有模型都会同样报错，与插件/模型本身无关）。上游原文：${message || code}`,
+          { "retry-after": "3600" },
+        )
+      }
       return errorResponse(
         429,
         CODES.rateLimited,
