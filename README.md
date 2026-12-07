@@ -26,7 +26,11 @@
 - `sk-` API Key（控制台创建，走 `https://api.howtofix.id/v1`）
 - dashboard session Cookie / access token（走 `https://howtofix.id/api/user/*`，用于签到、额度、推荐）
 
-本插件提供 4 个 magpie 登录入口：① **Discord 授权登录（系统默认浏览器）**——自动调站点 OAuth 并用系统默认浏览器拉起授权页，不隔离、不自启浏览器 profile；② 粘贴 sk- Key（最快，仅反代）；③ 浏览器 access token / Cookie 导入（含签到积分）；④ Key + Cookie。密码登录需要浏览器过 Turnstile，不做自动化（也不伪造 token）。
+本插件提供 4 个 magpie 登录入口：① **Discord 授权登录（系统浏览器，自动完成）**——点登录即用系统默认浏览器打开站点 Discord 授权页，授权完成后插件自动从本机浏览器读取会话完成登录，**全程不弹输入框、不粘贴任何东西**；② 粘贴 sk- Key（最快，仅反代）；③ 浏览器 access token / Cookie 手动导入（备用，含签到积分）；④ Key + Cookie。密码登录需要浏览器过 Turnstile，不做自动化（也不伪造 token）。
+
+### 登录为什么能"不粘贴"
+
+站点 OAuth 的 `redirect_uri` 由 HowToFix 自己的 Discord 应用固定为本站域名，插件无法注册 loopback 回调，所以授权结果只能落在浏览器里。插件因此不去抢回调，而是**读浏览器已经存下的会话**：new-api 前端把 access token（JWT，载荷含 `user_id`/`sid`/`exp`）写在 Chromium 系浏览器的 Local Storage（leveldb）里，插件用只读方式扫描这些文件，并对每个候选调用一次 `GET /api/user/self`——只有站点返回 200 的才认作本站凭据。因此同一浏览器里其他 new-api 站点的 token 不会被误认（实测本机 Chrome 里的两个外站 token 均被 401 正确拒绝）。扫描每 3 秒一次、最多等 5 分钟，一旦读到就立即完成登录。
 
 ### 1.2 可调用的模型（98 个，免费/付费标注）
 
@@ -93,9 +97,9 @@ magpie provider on howtofix
 
 在 magpie 里给 `howtofix` 添加账号，四种方式任选：
 
-1. **Discord 授权登录（系统默认浏览器，推荐）**：点登录时插件先调 `POST /api/oauth/state` 发起 Discord 流程，再用**系统默认浏览器**打开授权页（`opened:false`，不隔离浏览器、不自启 Chrome profile）；完成授权后从浏览器复制 access token（JWT `eyJ...`，DevTools → Network → 任意 `/api/` 请求的 `Authorization: Bearer` 后面那段）粘回输入框，插件读 `/api/user/self` + `/api/token/` 自动解出 sk- key，启用反代与签到。可选填 Turnstile token。站点 OAuth 的 redirect_uri 由它自己的 Discord app 固定，因此 token 回传只能经浏览器粘贴。
+1. **Discord 授权登录（系统浏览器，自动完成，推荐）**：点登录 → 插件调 `POST /api/oauth/state` 发起 Discord 流程 → 用**系统默认浏览器**打开授权页（`opened:false`，不隔离、不自启独立 profile）→ 你在浏览器里完成 Discord 授权 → 插件自动从本机 Chromium 系浏览器读到会话并完成登录。**没有输入框，不需要粘贴。** 若浏览器里还没登录本站，插件会持续等待（最多 5 分钟）；在浏览器里登录一次即可。
 2. **粘贴 sk- API Key（最快，仅反代）**：控制台 → API Keys 创建；只做模型调用，不能签到。
-3. **浏览器 access token / Cookie 导入（含签到积分）**：先在浏览器打开 <https://howtofix.id/sign-in> 用 Discord 登录，复制 access token（同上）或整行 Cookie（`new_api_refresh=`）粘进登录框；可选填 Turnstile token。
+3. **浏览器 access token / Cookie 手动导入（备用）**：不想让插件读浏览器时可手工粘贴 access token 或整行 Cookie（`new_api_refresh=`）。
 4. **API Key + Cookie**：手工同时提供，反代 + 签到。
 
 ## 4. 使用中会调用的模型
@@ -119,7 +123,8 @@ howtofix/deepseek-v4.1-flash-1017  <- 免费
 - `src/models.mjs` — 98 个模型快照（逆向自 `/api/pricing`）
 - `src/catalog.mjs` — 模型目录（静态快照 + 30 分钟 Live 刷新，免费/付费标注）
 - `src/client.mjs` — 网关 + 控制台双 HTTP 客户端
-- `src/auth.mjs` — 三种登录方式、凭据归一化
+- `src/auth.mjs` — 四种登录方式、凭据归一化
+- `src/browser-import.mjs` — 只读扫描本机 Chromium 系浏览器的 Local Storage，自动取回登录会话（无输入框登录的核心）
 - `src/checkin.mjs` — 每日签到 keeper + 推荐信息
 - `src/usage.mjs` — 余额读取
 - `src/relay.mjs` — OpenAI 兼容反代

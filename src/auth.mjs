@@ -16,6 +16,7 @@
 import { ORIGIN, SIGN_IN_URL, PROVIDER } from "./provider.mjs"
 import { ApiError, CODES, detailOf, messageOfBody } from "./errors.mjs"
 import { parseCookieString } from "./client.mjs"
+import { waitForBrowserToken } from "./browser-import.mjs"
 
 export function keyOf(auth) {
   const direct = String(auth?.key ?? "").trim()
@@ -171,57 +172,48 @@ export async function loginWithSession({ cookie, userToken, client, signal } = {
 export function howtofixAuth({ client } = {}) {
   return [
     {
+      // No prompts at all: the host opens the system browser, the user finishes
+      // Discord authorization there, and the plugin picks the resulting session
+      // up from the local browser profile. Nothing is pasted by hand.
       type: "oauth",
-      label: "Discord 授权登录（系统默认浏览器）",
-      get prompts() {
-        return [
-          {
-            type: "text",
-            key: "token",
-            message: "授权完成后，把浏览器地址栏/DevTools 里的 access token（eyJ...）粘贴到这里，完成登录",
-            placeholder: "eyJhbGciOi…",
-            validate: (v) => {
-              const s = String(v ?? "").trim()
-              if (!s) return "请在浏览器完成 Discord 授权后粘贴 access token"
-              return undefined
-            },
-          },
-          {
-            type: "text",
-            key: "turnstile",
-            message: "可选：签到页的 Cloudflare Turnstile token（用于自动领积分）",
-            placeholder: "留空则签到时提示",
-          },
-        ]
-      },
+      label: "Discord 授权登录（系统浏览器，自动完成）",
+
       async authorize(inputs, ctx = {}) {
-        // Start the site's Discord OAuth flow. The redirect_uri is fixed to
-        // howtofix.id by its Discord app, so the session lands in the browser;
-        // the user copies the access token back into the prompt above.
         let url = SIGN_IN_URL
-        let instructions = "正在用系统默认浏览器打开 HowToFix 的 Discord 授权页…"
+        let instructions = "正在用系统浏览器打开 HowToFix 登录页，请在浏览器里用 Discord 完成授权；登录完成后插件会自动继续，不需要粘贴任何内容。"
         try {
           const res = await client.oauthState("discord", "login")
           const state = String(res?.data?.data?.flow_token ?? "")
           if (state) {
             url = client.oauthAuthorizeUrl(state)
-            instructions = "已用系统默认浏览器打开 Discord 授权页。完成授权后，从浏览器复制 access token（eyJ...）粘到输入框，即可登录并自动启用签到。"
+            instructions = "已在系统浏览器打开 Discord 授权页。完成授权后停留在页面上即可，插件会自动读取浏览器会话并完成登录（无需粘贴任何内容）。"
           }
         } catch {
-          instructions = `没能发起 OAuth，请用系统默认浏览器打开 ${SIGN_IN_URL} 完成 Discord 登录，再粘贴 access token。`
+          // Fall back to the plain sign-in page; polling still works once logged in.
         }
+
         return {
           url,
-          opened: false, // let the host use the ordinary system browser, not an isolated profile
+          opened: false, // ordinary system browser, not an isolated profile
           method: "auto",
           instructions,
-          callback: async () => {
-            const token = String(inputs?.token ?? "").trim()
-            if (!token) throw new Error("没有拿到 access token：请在浏览器完成 Discord 授权后复制 JWT 粘贴到输入框")
-            const turnstile = String(inputs?.turnstile ?? "").trim()
-            const result = await loginWithSession({ userToken: token, client })
-            if (turnstile) result.metadata.turnstileToken = turnstile
-            return result
+
+          async callback(_value, { signal } = {}) {
+            try {
+              const hit = await waitForBrowserToken({ client, signal })
+              if (!hit?.token) {
+                return {
+                  type: "failed",
+                  error: hit?.timedOut
+                    ? "在浏览器里没有检测到已登录的 HowToFix 会话。请确认已在打开的浏览器中完成 Discord 授权（或先在该浏览器登录一次），然后重试。"
+                    : "没有读到浏览器里的 HowToFix 会话，请重试。",
+                }
+              }
+              return await loginWithSession({ userToken: hit.token, client, signal })
+            } catch (error) {
+              if (error?.name === "AbortError") return { type: "failed", error: "登录已取消" }
+              return { type: "failed", error: String(error?.message ?? error ?? "登录失败") }
+            }
           },
         }
       },
