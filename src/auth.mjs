@@ -197,19 +197,19 @@ export function howtofixAuth({ client } = {}) {
 
     {
       type: "oauth",
-      label: "浏览器登录导入（Discord 登录 → Cookie / 令牌，含签到积分）",
+      label: "浏览器登录导入（Discord 登录 → access token / Cookie，含签到积分）",
       get prompts() {
         return [
           {
             type: "text",
             key: "secret",
-            message: `先在浏览器打开 ${SIGN_IN_URL} 用 Discord 登录，再粘贴整行 Cookie（session=…）或 dashboard access token`,
-            placeholder: "session=xxxxx… 或 eyJhbGciOi…",
+            message: `先在浏览器打开 ${SIGN_IN_URL} 用 Discord 登录；优先粘贴 access token（JWT，形如 eyJ...，从 DevTools → Network 里任意 /api/ 请求的 Request Headers → Authorization: Bearer 后面那段复制）。老版本也可粘贴整行 Cookie。`,
+            placeholder: "eyJhbGciOi… 或 new_api_refresh=xxxx; i18next=en",
             validate: (v) => {
               const s = String(v ?? "").trim()
-              if (!s) return "请粘贴 Cookie 或 access token"
-              if (s.includes("=") || s.split(".").length >= 2) return undefined
-              return "看起来既不像 Cookie 也不像 access token"
+              if (!s) return "请粘贴 access token 或 Cookie"
+              if (s.split(".").length >= 3 || s.includes("refresh") || s.includes("i18next") || s.includes("=")) return undefined
+              return "粘贴 access token（JWT，含两个点）或整行 Cookie"
             },
           },
           {
@@ -224,7 +224,7 @@ export function howtofixAuth({ client } = {}) {
         const raw = String(inputs?.secret ?? "").trim()
         const turnstile = String(inputs?.turnstile ?? "").trim()
         if (!raw) throw new Error("没有拿到 Cookie 或 access token")
-        const isToken = !raw.includes("=") && raw.split(".").length >= 2
+        const isToken = !raw.includes("=") && (raw.split(".").length >= 3 || /^[A-Za-z0-9_-]{30,}$/.test(raw))
         return {
           url: SIGN_IN_URL,
           opened: false,

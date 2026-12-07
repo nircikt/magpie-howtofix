@@ -94,7 +94,7 @@ magpie provider on howtofix
 在 magpie 里给 `howtofix` 添加账号，三种方式任选：
 
 1. **粘贴 sk- API Key（最快，仅反代）**：控制台 → API Keys 创建；只做模型调用，不能签到。
-2. **浏览器登录导入（Discord → Cookie/令牌，含签到积分）**：先在浏览器打开 <https://howtofix.id/sign-in> 用 Discord 登录；DevTools → Application → Cookies 复制含 `session=` 的整行，粘贴进来；可选填 Turnstile token。插件会自动读 `/api/user/self` 和 `/api/token/`，并解出第一个 sk- key，一份凭据同时用于反代 + 签到 + 推荐。
+2. **浏览器登录导入（Discord → access token / Cookie，含签到积分）**：先在浏览器打开 <https://howtofix.id/sign-in> 用 Discord 登录；打开 DevTools → Network，刷新控制台，点任意 `/api/` 请求 → Request Headers → 复制 `Authorization: Bearer` 后面那串 JWT（`eyJ...`），粘进登录框。插件用它读 `/api/user/self` 和 `/api/token/`，解出第一个 sk- key，一份凭据同时用于反代 + 签到 + 推荐。老版本站点可粘贴整行 Cookie（含 `new_api_refresh=`）。可选填 Turnstile token 用于自动签到。
 3. **API Key + Cookie**：手工同时提供，反代 + 签到。
 
 ## 4. 使用中会调用的模型
