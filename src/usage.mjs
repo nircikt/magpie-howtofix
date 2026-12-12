@@ -22,7 +22,9 @@ export function createUsageReader({ client, catalogReader } = {}) {
         return {
           error: "只有 API Key 登录：额度/签到需要浏览器会话（Cookie 或 access token）。请用登录方法 2 或 3。",
           windows: [],
-          signIn: "partial",
+          // 0.1.9：契约只认 expired|kept|renewed（references/contract.md L133）。原先写自造值
+          // "partial"，宿主不认识 → 卡片与路由拿不到判定；读不到额度按 kept。
+          signIn: "kept",
         }
       }
       let me
@@ -53,7 +55,8 @@ export function createUsageReader({ client, catalogReader } = {}) {
         windows: [quotaWindow(auth, me.data)],
         models: `共 ${Object.keys(models).length} 个模型：${freeCount} 免费 / ${paidCount} 付费`,
         account: who,
-        signIn: "ok",
+        // 干净读取不带 signIn —— 宿主以「无 signIn 且无 error」清 lapsed 标记，
+        // 原先的 "ok" 是非契约值，反而不算干净读取。
       }
     },
   }

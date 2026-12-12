@@ -139,7 +139,7 @@ test("relay maps 402 to quota_exceeded and 429 to rate_limited", async () => {
   assert.equal(r429.headers.get("retry-after"), "7")
 })
 
-test("Discord login opens the system browser and asks for nothing", async () => {
+test("Discord login opens an ordinary browser window and asks for nothing", async () => {
   let stateCalled = false
   const client = createClient({ fetchImpl: mockFetch((url, init) => {
     if (url.includes("/api/oauth/state")) {
@@ -151,23 +151,29 @@ test("Discord login opens the system browser and asks for nothing", async () => 
   }) })
   const { howtofixAuth } = await import("../src/auth.mjs")
   const method = howtofixAuth({ client })[0]
-  assert.equal(method.label, "Discord 授权登录（系统浏览器，自动完成）")
+  assert.equal(method.label, "Discord 授权登录（普通浏览器窗口，自动完成）")
   // No prompts: the host must not ask the user for anything.
   assert.equal(method.prompts, undefined)
   const auth = await method.authorize({})
-  assert.equal(stateCalled, true)
-  assert.ok(auth.url.startsWith("https://discord.com/oauth2/authorize?"))
-  assert.ok(auth.url.includes("client_id=1560641616753066135"))
-  assert.ok(auth.url.includes("redirect_uri=https%3A%2F%2Fhowtofix.id%2Foauth%2Fdiscord"))
-  assert.ok(auth.url.includes("state=flow-abc"))
-  assert.equal(auth.opened, false) // ordinary system browser, not an isolated profile
-  assert.equal(typeof auth.callback, "function")
+  // 0.5.1：登录流程改成「插件自己开一个普通 Chrome 窗口 + CDP 读 cookie」之后，
+  // 用户授权之前不再预打 /api/oauth/state 换 flow_token（旧设计已删除）。
+  // 这条断言原先要求 stateCalled === true，于是整套 npm test 长期是红的。
+  assert.equal(stateCalled, false, "用户还没在窗口里操作，不该先打任何上游接口")
+  if (auth.type === "failed") {
+    // 无 Chrome/Edge/Brave 的机器：如实失败并指向 key 登录，不装成功
+    assert.match(auth.error, /Chrome|Edge|Brave/u)
+  } else {
+    assert.equal(auth.url, "https://howtofix.id/sign-in")
+    assert.equal(auth.opened, true, "窗口由插件自己启动")
+    assert.match(auth.instructions, /Chrome/u)
+    assert.equal(typeof auth.callback, "function")
+  }
 })
 
 test("plugin exposes 4 auth methods and checkin hook", async () => {
   const p = await HowToFixPlugin({}, {})
   assert.equal(p.auth.methods.length, 4)
-  assert.equal(p.auth.methods[0].label, "Discord 授权登录（系统浏览器，自动完成）")
+  assert.equal(p.auth.methods[0].label, "Discord 授权登录（普通浏览器窗口，自动完成）")
   assert.equal(typeof p.auth.checkin, "function")
   assert.equal(p.provider.id, "howtofix")
 })

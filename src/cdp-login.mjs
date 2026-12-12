@@ -157,9 +157,43 @@ export function cdpCommand(wsUrl, method, params = {}, { timeoutMs = 10000 } = {
   })
 }
 
-export async function readCookies(wsUrl) {
+// Read the site's cookies only.
+//
+// 0.1.9: this used `Network.getAllCookies`, which hands over **every** cookie in
+// the user's browser profile — email sessions, bank, corporate SSO, everything —
+// into this plugin's process, just to look for one site's session hint. The
+// scoped command (`Network.getCookies` with `urls`) returns the same answer for
+// howtofix and nothing else. All-cookies stays as an explicit fallback for old
+// Chrome builds that ignore `urls` (they return the full jar; we then filter by
+// domain exactly as before, and nothing is logged or persisted either way).
+export const SITE_ORIGIN = "https://howtofix.id"
+
+function domainMatches(cookieDomain, origin) {
+  let host
+  try { host = new URL(origin).hostname } catch { return false }
+  const domain = String(cookieDomain || "").replace(/^\./u, "").toLowerCase()
+  const target = host.toLowerCase()
+  return domain === target || target.endsWith(`.${domain}`)
+}
+
+export async function readCookies(wsUrl, { origin = SITE_ORIGIN, allowAllCookies = true } = {}) {
+  const urls = [`${String(origin).replace(/\/+$/u, "")}/`]
+  try {
+    const scoped = await cdpCommand(wsUrl, "Network.getCookies", { urls })
+    const cookies = scoped?.result?.cookies
+    // A conforming browser answers with site cookies only; an old build ignores
+    // `urls` and answers with the whole jar. Filter either way, so the caller
+    // never sees another site's cookie. An empty array is a real answer (not
+    // signed in yet) and does not fall through.
+    if (Array.isArray(cookies)) return cookies.filter((cookie) => domainMatches(cookie?.domain, origin))
+  } catch {
+    // Old/odd builds: fall through to the whole jar.
+  }
+  if (!allowAllCookies) return []
   const res = await cdpCommand(wsUrl, "Network.getAllCookies")
-  return Array.isArray(res?.result?.cookies) ? res.result.cookies : []
+  const all = Array.isArray(res?.result?.cookies) ? res.result.cookies : []
+  // Never hand the caller the other sites' cookies.
+  return all.filter((cookie) => domainMatches(cookie?.domain, origin))
 }
 
 // Poll until the launched browser actually holds a signed-in session.
